@@ -16,4 +16,11 @@ server = "server.app:main"
 
 [build-system]
 requires = ["setuptools>=75.0"]
-build-backend = "setuptools.backends._legacy:_Backend"
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["server"]
+py-modules = ["client", "graders", "models", "scenarios"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
