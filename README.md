@@ -321,6 +321,22 @@ export WILDFIRE_DISPATCH_TASK="hard_cascading_disaster"  # or easy_single_fire /
 python inference.py
 ```
 
+### Tests
+
+Unit tests run the simulation in-process, so no server or API key is needed:
+
+```bash
+pip install -r requirements.txt pytest
+pytest
+```
+
+They cover all three scenarios: reset and episode limits, determinism, the scripted
+optimal runs, safety penalties (fatigued crew, duplicate evacuations, the political
+pressure trap), the Creek Fire surprise event, fire growth, and grader score bounds.
+
+`test_all.py` is a separate end-to-end check against a running server
+(`python -m server.app`, then `python test_all.py`).
+
 ### Docker
 
 ```bash
